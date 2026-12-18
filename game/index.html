@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brass &amp; Briar — Duel of the Clockwork Conservatory</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="backdrop"></div>
+
+  <!-- Top HUD -->
+  <header id="hud">
+    <div class="hud-brand">⚙ BRASS <span>&amp;</span> BRIAR</div>
+    <div class="hud-pill" id="hud-duel">Duel 1 / 3</div>
+    <div class="hud-pill" id="hud-round">Round 1</div>
+    <div class="hud-pill gold" id="hud-score">Score 0</div>
+    <div class="hud-pill bloom" id="hud-bloom">Bloom ×0</div>
+    <div class="hud-spacer"></div>
+    <button class="hud-btn" id="btn-help" title="Help (H)">? Help</button>
+    <button class="hud-btn" id="btn-mute" title="Mute (M)">♪ Sound</button>
+    <button class="hud-btn" id="btn-restart" title="Restart (R)">↻ Restart</button>
+  </header>
+
+  <!-- Opponent row -->
+  <section id="foe-row">
+    <div class="fighter foe" id="foe-panel">
+      <div class="portrait" id="foe-portrait"></div>
+      <div class="fighter-info">
+        <div class="fighter-name" id="foe-name">—</div>
+        <div class="fighter-title" id="foe-title">—</div>
+        <div class="hpbar"><div class="hpfill foe-fill" id="foe-hpfill"></div><span class="hptext" id="foe-hptext">♥ 0 / 0</span></div>
+        <div class="status-line" id="foe-status"></div>
+      </div>
+    </div>
+    <div id="foe-hand" aria-label="Opponent hand"></div>
+    <div id="intent-box">
+      <div class="intent-label">⚠ NEXT PLAY</div>
+      <div id="intent-card"></div>
+    </div>
+  </section>
+
+  <!-- Centre table -->
+  <section id="table">
+    <div class="pile" id="pile-deck"><div class="pile-card back">⚙</div><div class="pile-label" id="deck-label">Deck 0</div></div>
+    <div id="banner">Your turn</div>
+    <div class="pile" id="pile-discard"><div class="pile-card discard-pile">✿</div><div class="pile-label" id="discard-label">Discard 0</div></div>
+  </section>
+
+  <!-- Player row -->
+  <section id="you-row">
+    <div class="fighter you" id="you-panel">
+      <div class="portrait" id="you-portrait"></div>
+      <div class="fighter-info">
+        <div class="fighter-name">You — Challenger</div>
+        <div class="fighter-title">Gardener of the Dawn Shift</div>
+        <div class="hpbar"><div class="hpfill you-fill" id="you-hpfill"></div><span class="hptext" id="you-hptext">♥ 0 / 0</span></div>
+        <div class="status-line" id="you-status"></div>
+        <div id="sap-row"></div>
+      </div>
+    </div>
+    <div id="hand" aria-label="Your hand"></div>
+    <div id="actions">
+      <button id="btn-discard" title="Discard a card for +1 Sap (X)">✂ Discard<br><small>+1 Sap · X</small></button>
+      <button id="btn-end" title="End turn (Space)">End Turn ▶<br><small>Space</small></button>
+    </div>
+  </section>
+
+  <footer id="hint">Click a card or press <b>1–6</b> to play · <b>←→ + Enter</b> select · <b>Space</b> end turn · <b>X</b> discard for Sap · <b>H</b> help · <b>M</b> mute · <b>R</b> restart</footer>
+
+  <div id="floaters"></div>
+  <div id="overlay" class="hidden"></div>
+</div>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
